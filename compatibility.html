@@ -89,7 +89,7 @@
                 <td data-label="stack">SwiftUI, SwiftData</td>
                 <td data-label="arch">x86_64</td>
                 <td data-label="status"><span class="status-tag status-tag--partial">partial</span></td>
-                <td data-label="notes">2,579/2,579 symbols resolved. 66 Views found, live View.body eval, Wayland clipboard window (64 Views WIP).</td>
+                <td data-label="notes">2,579/2,579 symbols resolved (SwiftUI fallbacks 188 to 131). 66 Views found, live body eval, Wayland/X11 clipboard, pin/delete, ^1..^9 copy (64 Views WIP).</td>
               </tr>
               <tr data-app-row data-status="functional" data-arch="x86_64">
                 <td data-label="app">hello_macos</td>
@@ -130,17 +130,17 @@
         <div class="split">
           <div>
             <h2>Maccy 2.8.0 live capture</h2>
-            <p style="margin-top: var(--space-md);">Unretouched Linux Wayland window running Maccy 2.8.0 on Unloved v0.3 with live wl-paste items and focused search.</p>
+            <p style="margin-top: var(--space-md);">Unretouched Linux Wayland window running Maccy 2.8.0 on Unloved v0.3 with live pasteboard history, pins, ^1..^9 badges, and Clear footer.</p>
             <ul class="spec-list" style="margin-top: var(--space-xl);">
-              <li><span class="k">symbols</span><span class="v">2,579 / 2,579 resolved</span></li>
+              <li><span class="k">symbols</span><span class="v">2,579 / 2,579 resolved (131 fallbacks)</span></li>
               <li><span class="k">views</span><span class="v">66 found via __swift5_proto</span></li>
-              <li><span class="k">pasteboard</span><span class="v">Wayland wl-paste and wl-copy</span></li>
-              <li><span class="k">hotkeys</span><span class="v">Carbon hotkeys wired to winit</span></li>
+              <li><span class="k">pasteboard</span><span class="v">Wayland/X11 + JSON persistence</span></li>
+              <li><span class="k">shortcuts</span><span class="v">Up/Down, Enter, ^P pin, ^D del, ^1..^9</span></li>
               <li><span class="k">remaining</span><span class="v">AttributeGraph lowering (64 views)</span></li>
             </ul>
           </div>
           <figure class="capture">
-            <img src="./assets/maccy-v0.3.png" width="450" height="800" alt="Unretouched capture of Maccy 2.8.0 running on Unloved v0.3 showing FloatingPanelRootView (2 evaluated / 66 discovered), a search field, and a live Wayland clipboard item.">
+            <img src="./assets/maccy-v0.3.png" width="450" height="800" alt="Unretouched capture of Maccy 2.8.0 running on Unloved v0.3 showing FloatingPanelRootView -> ContentView (2/66 views discovered), live search field, pinned and recent Wayland/X11 clipboard items with shortcut badges, and Clear footer.">
             <figcaption>Maccy 2.8.0 on Unloved v0.3, Linux x86_64 Wayland (450x800).</figcaption>
           </figure>
         </div>
