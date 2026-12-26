@@ -21,7 +21,13 @@ Then open `http://127.0.0.1:8080`.
 
 ## Deployment
 
-Pushes to `main` deploy directly to GitHub Pages via `.github/workflows/pages.yml`.
+Deploy directly on [Vercel](https://vercel.com) by importing `dwip-the-dev/unloved-web`:
+
+- **Framework Preset:** Other (static site)
+- **Build Command:** *(none)*
+- **Output Directory:** `.`
+
+Clean URLs and static headers are configured in `vercel.json`.
 
 ## Contact
 
