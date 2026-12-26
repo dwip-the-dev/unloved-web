@@ -7,6 +7,7 @@ Zero build step, zero runtime frameworks, pure static HTML/CSS/JS styled in the 
 ## Pages
 
 - `index.html` — Overview, fractured-heart glyph mosaic built from Unloved runtime symbols, quick-start command tabs, verified metrics, Darling diff teaser, and low-end PC spotlight.
+- `apps.html` — Clean searchable Gold / Silver / Bronze / Inspect app directory with pre-filled GitHub issue requests when an app is not listed yet.
 - `compatibility.html` — Filterable application compatibility matrix, unretouched `Maccy 2.8.0` capture on Unloved v0.3, 27-crate subsystem status table, and honest limitations.
 - `compare.html` — Technical comparison and unified diff between Unloved and Darling (including where Darling is still ahead).
 - `how-it-works.html` — ASCII architecture pipeline, real `LocalSend.app` boot trace, and CLI synopsis.

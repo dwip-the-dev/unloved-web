@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App List | Unloved</title>
+  <meta name="description" content="Search verified macOS apps on Unloved grouped by Gold, Silver, Bronze, and Inspect tiers, or request a missing app via a pre-filled GitHub issue.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__left">
+        <a class="brand" href="./index.html">unloved</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="./apps.html" aria-current="page">apps</a>
+          <a href="./compatibility.html">compat</a>
+          <a href="./compare.html">vs darling</a>
+          <a href="./how-it-works.html">how it works</a>
+        </nav>
+      </div>
+      <div class="topbar__right">
+        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3" rel="noopener">v0.3</a>
+        <a class="star-link" href="https://github.com/dwip-the-dev/unloved" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5l1.95 4 4.4.65-3.18 3.1.75 4.38L8 11.55l-3.92 2.08.75-4.38-3.18-3.1 4.4-.65L8 1.5z"/></svg>
+          <span data-github-stars>star on github</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1>App list.</h1>
+        <p>Search verified macOS apps by tier, or request one not listed yet.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="app-controls">
+          <label class="sr-only" for="app-search">Search macOS apps</label>
+          <input
+            id="app-search"
+            class="search-input"
+            type="search"
+            placeholder="Search app (LocalSend, Maccy)…"
+            autocomplete="off"
+            data-app-search
+          >
+          <div class="filter-bar app-filters" data-tier-group role="group" aria-label="Filter by tier">
+            <button class="filter-btn" type="button" data-tier="all" aria-pressed="true">all (7)</button>
+            <button class="filter-btn" type="button" data-tier="gold" aria-pressed="false">gold (2)</button>
+            <button class="filter-btn" type="button" data-tier="silver" aria-pressed="false">silver (3)</button>
+            <button class="filter-btn" type="button" data-tier="bronze" aria-pressed="false">bronze (1)</button>
+            <button class="filter-btn" type="button" data-tier="inspect" aria-pressed="false">inspect (1)</button>
+          </div>
+        </div>
+
+        <p class="search-count" data-search-count aria-live="polite">7 verified entries</p>
+
+        <div class="tier-list" data-tier-list>
+          <section class="tier-section" data-tier-section="gold">
+            <div class="tier-head">
+              <h2>gold</h2>
+              <span>runs clean with verified real-world use</span>
+            </div>
+            <ul class="app-rows">
+              <li class="app-row" data-app-item data-tier="gold" data-search="localsend app 1.19.1 flutter swift metal appkit x86_64 file transfer">
+                <span class="tier-badge tier-badge--gold">gold</span>
+                <div class="app-row__main">
+                  <strong>LocalSend.app</strong>
+                  <span class="app-row__meta">1.19.1, x86_64, Flutter / Metal</span>
+                </div>
+                <span class="app-row__note">UI, Light/Dark, kdialog picker, LAN discovery, mTLS transfers verified.</span>
+              </li>
+              <li class="app-row" data-app-item data-tier="gold" data-search="localsend dmg 1.19.1 udif zlib hfs+ x86_64 file transfer">
+                <span class="tier-badge tier-badge--gold">gold</span>
+                <div class="app-row__main">
+                  <strong>LocalSend-1.19.1.dmg</strong>
+                  <span class="app-row__meta">1.19.1, x86_64, UDIF / HFS+</span>
+                </div>
+                <span class="app-row__note">Runs directly from .dmg via pure-Rust unloved-dmg reader.</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="tier-section" data-tier-section="silver">
+            <div class="tier-head">
+              <h2>silver</h2>
+              <span>works cleanly for CLI and core framework tests</span>
+            </div>
+            <ul class="app-rows">
+              <li class="app-row" data-app-item data-tier="silver" data-search="hello macos hello_macos c libsystem cli x86_64">
+                <span class="tier-badge tier-badge--silver">silver</span>
+                <div class="app-row__main">
+                  <strong>hello_macos</strong>
+                  <span class="app-row__meta">test, x86_64, C / libSystem</span>
+                </div>
+                <span class="app-row__note">Executes via LC_MAIN, prints output, exits cleanly.</span>
+              </li>
+              <li class="app-row" data-app-item data-tier="silver" data-search="objective-c objc arc blocks msgsend x86_64">
+                <span class="tier-badge tier-badge--silver">silver</span>
+                <div class="app-row__main">
+                  <strong>Objective-C test</strong>
+                  <span class="app-row__meta">test, x86_64, ARC / Blocks</span>
+                </div>
+                <span class="app-row__note">x86_64 msgSend trampolines, weak refs, associated objects.</span>
+              </li>
+              <li class="app-row" data-app-item data-tier="silver" data-search="foundation nsstring nsmutablearray nslog cf ns bridging x86_64">
+                <span class="tier-badge tier-badge--silver">silver</span>
+                <div class="app-row__main">
+                  <strong>Foundation test</strong>
+                  <span class="app-row__meta">test, x86_64, CF / Foundation</span>
+                </div>
+                <span class="app-row__note">Toll-free bridging, constant strings, NSProcessInfo, NSLog.</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="tier-section" data-tier-section="bronze">
+            <div class="tier-head">
+              <h2>bronze</h2>
+              <span>boots and runs with partial UI or work in progress</span>
+            </div>
+            <ul class="app-rows">
+              <li class="app-row" data-app-item data-tier="bronze" data-search="maccy 2.8.0 clipboard swiftui swiftdata appkit wayland x11 x86_64">
+                <span class="tier-badge tier-badge--bronze">bronze</span>
+                <div class="app-row__main">
+                  <strong>Maccy</strong>
+                  <span class="app-row__meta">2.8.0, x86_64, SwiftUI / SwiftData</span>
+                </div>
+                <span class="app-row__note">2,579/2,579 symbols, Wayland/X11 clipboard, shortcuts. 64 Views WIP.</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="tier-section" data-tier-section="inspect">
+            <div class="tier-head">
+              <h2>inspect</h2>
+              <span>binary inspection only, execution not yet implemented</span>
+            </div>
+            <ul class="app-rows">
+              <li class="app-row" data-app-item data-tier="inspect" data-search="arm64 apple silicon macho universal inspect">
+                <span class="tier-badge tier-badge--inspect">inspect</span>
+                <div class="app-row__main">
+                  <strong>ARM64 slices</strong>
+                  <span class="app-row__meta">arm64, Mach-O parser</span>
+                </div>
+                <span class="app-row__note">Safe header, load-command, and dependency inspection only.</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="empty-request" data-empty-request hidden>
+          <h3>No verified report for <span data-query-label>this app</span> yet.</h3>
+          <p>Request it with a pre-filled GitHub issue, or submit a PR updating COMPATIBILITY.md.</p>
+          <div class="action-strip__btns">
+            <a class="btn btn--primary" data-issue-link href="https://github.com/dwip-the-dev/unloved/issues/new?labels=app-request" rel="noopener">request app on github</a>
+            <a class="btn btn--quiet" href="https://github.com/dwip-the-dev/unloved/edit/main/COMPATIBILITY.md" rel="noopener">submit a PR</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--alt">
+      <div class="container action-strip">
+        <div>
+          <h2>Missing your favorite app?</h2>
+          <p style="margin-top: var(--space-md);">Unloved grows one real target app at a time. Open a pre-filled request issue or contribute a verified entry directly.</p>
+          <div class="action-strip__btns">
+            <a class="btn btn--primary" href="https://github.com/dwip-the-dev/unloved/issues/new?labels=app-request&amp;title=App+request%3A+%5BApp+Name%5D&amp;body=**App+name%3A**+%0A**Version+%2F+download+link%3A**+%0A**Architecture%3A**+x86_64+%2F+universal+%2F+arm64%0A**What+happens+on+Unloved%3A**+Not+tested+yet" rel="noopener">request an app</a>
+            <a class="btn btn--quiet" href="./compatibility.html">full matrix</a>
+          </div>
+        </div>
+        <ul class="notes">
+          <li><span class="idx">01</span><span><strong>gold:</strong> Verified daily-usable end-to-end.</span></li>
+          <li><span class="idx">02</span><span><strong>silver:</strong> Clean CLI or runtime test pass.</span></li>
+          <li><span class="idx">03</span><span><strong>bronze:</strong> Boots, core features partial / WIP.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="footer__brand">unloved</div>
+        <div class="footer__links">
+          <a href="https://github.com/dwip-the-dev/unloved" rel="noopener">runtime repo</a>
+          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3" rel="noopener">v0.3 release</a>
+          <a href="./compatibility.html">compat</a>
+          <a href="./compare.html">vs darling</a>
+          <a href="./how-it-works.html">how it works</a>
+          <a href="mailto:dwipbiswas@yahoo.com">dwipbiswas@yahoo.com</a>
+        </div>
+      </div>
+      <div class="footer__meta">
+        <span>dual-licensed MIT OR Apache-2.0</span>
+        <span>contact dwipbiswas@yahoo.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>

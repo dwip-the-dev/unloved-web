@@ -118,6 +118,81 @@
     });
   }
 
+  // 4b. App list search + tier filter + pre-filled GitHub issue request link
+  const appSearch = document.querySelector('[data-app-search]');
+  const tierGroup = document.querySelector('[data-tier-group]');
+  if (appSearch || tierGroup) {
+    let activeTier = 'all';
+    const items = Array.from(document.querySelectorAll('[data-app-item]'));
+    const sections = Array.from(document.querySelectorAll('[data-tier-section]'));
+    const countEl = document.querySelector('[data-search-count]');
+    const emptyBox = document.querySelector('[data-empty-request]');
+    const queryLabel = document.querySelector('[data-query-label]');
+    const issueLink = document.querySelector('[data-issue-link]');
+    const tierBtns = tierGroup ? Array.from(tierGroup.querySelectorAll('[data-tier]')) : [];
+
+    const buildIssueUrl = (rawName) => {
+      const clean = rawName.trim();
+      const title = clean ? `App request: ${clean}` : 'App request: [App Name]';
+      const body = [
+        `**App name:** ${clean || '[App Name]'}`,
+        '**Version / download link:** ',
+        '**Architecture:** x86_64 / universal / arm64',
+        '**What happens on Unloved:** Not tested yet',
+        '',
+        'Submitted from unloved-web app list.',
+      ].join('\n');
+      return `https://github.com/dwip-the-dev/unloved/issues/new?labels=app-request&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+    };
+
+    const applyFilter = () => {
+      const rawQuery = appSearch ? appSearch.value.trim() : '';
+      const q = rawQuery.toLowerCase();
+      let visible = 0;
+
+      items.forEach((item) => {
+        const tier = item.getAttribute('data-tier') || '';
+        const hay = `${item.getAttribute('data-search') || ''} ${item.textContent || ''}`.toLowerCase();
+        const matchTier = activeTier === 'all' || tier === activeTier;
+        const matchQuery = !q || hay.includes(q);
+        const show = matchTier && matchQuery;
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      sections.forEach((sec) => {
+        const hasVisible = sec.querySelector('[data-app-item]:not([hidden])') !== null;
+        sec.hidden = !hasVisible;
+      });
+
+      if (countEl) {
+        countEl.textContent =
+          visible === 1 ? '1 verified entry' : `${visible} verified entries`;
+      }
+
+      if (emptyBox) {
+        emptyBox.hidden = visible > 0;
+        if (visible === 0) {
+          if (queryLabel) queryLabel.textContent = rawQuery || 'this app';
+          if (issueLink) issueLink.setAttribute('href', buildIssueUrl(rawQuery));
+        }
+      }
+    };
+
+    if (appSearch) {
+      appSearch.addEventListener('input', applyFilter);
+    }
+    tierBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTier = btn.getAttribute('data-tier') || 'all';
+        tierBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        applyFilter();
+      });
+    });
+
+    applyFilter();
+  }
+
   // 5. One reveal observer (visible without JS via .js scoping)
   const revealEls = document.querySelectorAll('[data-reveal]');
   if (revealEls.length > 0 && 'IntersectionObserver' in window && !reduced) {
