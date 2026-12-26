@@ -26,7 +26,7 @@
         </nav>
       </div>
       <div class="topbar__right">
-        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3" rel="noopener">v0.3</a>
+        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.4" rel="noopener">v0.4</a>
         <a class="star-link" href="https://github.com/dwip-the-dev/unloved" rel="noopener">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5l1.95 4 4.4.65-3.18 3.1.75 4.38L8 11.55l-3.92 2.08.75-4.38-3.18-3.1 4.4-.65L8 1.5z"/></svg>
           <span data-github-stars>star on github</span>
@@ -52,8 +52,8 @@
 
         <div class="filter-bar" data-filter-group role="group" aria-label="Filter applications">
           <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">all (7)</button>
-          <button class="filter-btn" type="button" data-filter="functional" aria-pressed="false">functional (5)</button>
-          <button class="filter-btn" type="button" data-filter="partial" aria-pressed="false">partial (1)</button>
+          <button class="filter-btn" type="button" data-filter="functional" aria-pressed="false">functional (6)</button>
+          <button class="filter-btn" type="button" data-filter="partial" aria-pressed="false">partial (0)</button>
           <button class="filter-btn" type="button" data-filter="inspect" aria-pressed="false">inspect (1)</button>
           <button class="filter-btn" type="button" data-filter="x86_64" aria-pressed="false">x86_64</button>
           <button class="filter-btn" type="button" data-filter="arm64" aria-pressed="false">arm64</button>
@@ -85,12 +85,12 @@
                 <td data-label="status"><span class="status-tag status-tag--ok">functional</span></td>
                 <td data-label="notes">Boots directly via unloved-dmg with zero 7z, zero mount, zero root. Cached in XDG cache.</td>
               </tr>
-              <tr data-app-row data-status="partial" data-arch="x86_64">
+              <tr data-app-row data-status="functional" data-arch="x86_64">
                 <td data-label="app">Maccy 2.8.0</td>
                 <td data-label="stack">SwiftUI, SwiftData</td>
                 <td data-label="arch">x86_64</td>
-                <td data-label="status"><span class="status-tag status-tag--partial">partial</span></td>
-                <td data-label="notes">2,579/2,579 symbols resolved (SwiftUI fallbacks 188 to 131). 66 Views found, live body eval, Wayland/X11 clipboard, pin/delete, ^1..^9 copy (64 Views WIP).</td>
+                <td data-label="status"><span class="status-tag status-tag--ok">functional</span></td>
+                <td data-label="notes">2,579/2,579 symbols, 0 SwiftUI fallbacks. Light/Dark, Preview, Prefs, fuzzy search, pin/del, Wayland/X11 persistence, ^1..^9.</td>
               </tr>
               <tr data-app-row data-status="functional" data-arch="x86_64">
                 <td data-label="app">hello_macos</td>
@@ -131,18 +131,18 @@
         <div class="split">
           <div>
             <h2>Maccy 2.8.0 live capture</h2>
-            <p style="margin-top: var(--space-md);">Unretouched Linux Wayland window running Maccy 2.8.0 on Unloved v0.3 with live pasteboard history, pins, ^1..^9 badges, and Clear footer.</p>
+            <p style="margin-top: var(--space-md);">Unretouched Linux Wayland capture of Maccy 2.8.0 on Unloved v0.4 in Dark Mode with pinned divider, timestamps, Preview pane, and Clear confirm.</p>
             <ul class="spec-list" style="margin-top: var(--space-xl);">
-              <li><span class="k">symbols</span><span class="v">2,579 / 2,579 resolved (131 fallbacks)</span></li>
+              <li><span class="k">symbols</span><span class="v">2,579 / 2,579 (0 fallbacks)</span></li>
               <li><span class="k">views</span><span class="v">66 found via __swift5_proto</span></li>
-              <li><span class="k">pasteboard</span><span class="v">Wayland/X11 + JSON persistence</span></li>
-              <li><span class="k">shortcuts</span><span class="v">Up/Down, Enter, ^P pin, ^D del, ^1..^9</span></li>
-              <li><span class="k">remaining</span><span class="v">AttributeGraph lowering (64 views)</span></li>
+              <li><span class="k">features</span><span class="v">Light/Dark, Preview, Prefs, fuzzy</span></li>
+              <li><span class="k">shortcuts</span><span class="v">Tab, ^P, ^D, ^, prefs, ^1..^9</span></li>
+              <li><span class="k">storage</span><span class="v">Wayland/X11 + maccy_state.json</span></li>
             </ul>
           </div>
           <figure class="capture">
-            <img src="./assets/maccy-v0.3.png" width="450" height="800" alt="Unretouched capture of Maccy 2.8.0 running on Unloved v0.3 showing FloatingPanelRootView -> ContentView (2/66 views discovered), live search field, pinned and recent Wayland/X11 clipboard items with shortcut badges, and Clear footer.">
-            <figcaption>Maccy 2.8.0 on Unloved v0.3, Linux x86_64 Wayland (450x800).</figcaption>
+            <img src="./assets/maccy-v0.4-dark.png" width="450" height="800" alt="Unretouched Dark Mode capture of Maccy 2.8.0 running on Unloved v0.4 showing pinned URL divider, code snippet, relative timestamps, shortcut badges, multi-line Preview pane, and Clear footer.">
+            <figcaption>Maccy 2.8.0 (Gold) on Unloved v0.4, Linux x86_64 Wayland (450x800).</figcaption>
           </figure>
         </div>
       </div>
@@ -172,7 +172,7 @@
         <div class="footer__brand">unloved</div>
         <div class="footer__links">
           <a href="https://github.com/dwip-the-dev/unloved" rel="noopener">runtime repo</a>
-          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3" rel="noopener">v0.3 release</a>
+          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.4" rel="noopener">v0.4 release</a>
           <a href="./compare.html">vs darling</a>
           <a href="./how-it-works.html">how it works</a>
           <a href="mailto:dwipbiswas@yahoo.com">dwipbiswas@yahoo.com</a>
