@@ -118,18 +118,50 @@
     });
   }
 
-  // 4b. App list search + tier filter + pre-filled GitHub issue request link
+  // 4b. App list search + tier filter + max 5 per category ("view all") + pagination + pre-filled GitHub issue
   const appSearch = document.querySelector('[data-app-search]');
   const tierGroup = document.querySelector('[data-tier-group]');
   if (appSearch || tierGroup) {
+    const MAX_PER_CATEGORY = 5;
+    const PAGE_SIZE = 10;
     let activeTier = 'all';
+    let currentPage = 1;
+
     const items = Array.from(document.querySelectorAll('[data-app-item]'));
     const sections = Array.from(document.querySelectorAll('[data-tier-section]'));
     const countEl = document.querySelector('[data-search-count]');
     const emptyBox = document.querySelector('[data-empty-request]');
     const queryLabel = document.querySelector('[data-query-label]');
     const issueLink = document.querySelector('[data-issue-link]');
+    const pager = document.querySelector('[data-pager]');
+    const pagePrev = document.querySelector('[data-page-prev]');
+    const pageNext = document.querySelector('[data-page-next]');
+    const pageInfo = document.querySelector('[data-page-info]');
     const tierBtns = tierGroup ? Array.from(tierGroup.querySelectorAll('[data-tier]')) : [];
+
+    // Lazily attach a "view all (<n>)" button per tier section (shown when > MAX_PER_CATEGORY in "all" view)
+    const moreButtons = new Map();
+    sections.forEach((sec) => {
+      const tier = sec.getAttribute('data-tier-section') || '';
+      const wrap = document.createElement('div');
+      wrap.className = 'tier-more';
+      wrap.hidden = true;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-btn';
+      btn.addEventListener('click', () => {
+        activeTier = tier;
+        currentPage = 1;
+        tierBtns.forEach((b) =>
+          b.setAttribute('aria-pressed', b.getAttribute('data-tier') === tier ? 'true' : 'false')
+        );
+        applyFilter();
+        sec.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      });
+      wrap.appendChild(btn);
+      sec.appendChild(wrap);
+      moreButtons.set(tier, { wrap, btn });
+    });
 
     const buildIssueUrl = (rawName) => {
       const clean = rawName.trim();
@@ -148,31 +180,78 @@
     const applyFilter = () => {
       const rawQuery = appSearch ? appSearch.value.trim() : '';
       const q = rawQuery.toLowerCase();
-      let visible = 0;
+      const groupedMode = activeTier === 'all' && !q;
 
+      // Reset all items hidden first
       items.forEach((item) => {
+        item.hidden = true;
+      });
+
+      const matched = items.filter((item) => {
         const tier = item.getAttribute('data-tier') || '';
         const hay = `${item.getAttribute('data-search') || ''} ${item.textContent || ''}`.toLowerCase();
         const matchTier = activeTier === 'all' || tier === activeTier;
         const matchQuery = !q || hay.includes(q);
-        const show = matchTier && matchQuery;
-        item.hidden = !show;
-        if (show) visible += 1;
+        return matchTier && matchQuery;
       });
 
-      sections.forEach((sec) => {
-        const hasVisible = sec.querySelector('[data-app-item]:not([hidden])') !== null;
-        sec.hidden = !hasVisible;
-      });
+      let totalPages = 1;
+
+      if (groupedMode) {
+        // Grouped overview: cap each tier at MAX_PER_CATEGORY and offer "view all (N)" when overflowed
+        sections.forEach((sec) => {
+          const tier = sec.getAttribute('data-tier-section') || '';
+          const tierMatches = matched.filter((it) => (it.getAttribute('data-tier') || '') === tier);
+          tierMatches.slice(0, MAX_PER_CATEGORY).forEach((it) => {
+            it.hidden = false;
+          });
+          sec.hidden = tierMatches.length === 0;
+          const more = moreButtons.get(tier);
+          if (more) {
+            const overflow = tierMatches.length > MAX_PER_CATEGORY;
+            more.wrap.hidden = !overflow;
+            if (overflow) {
+              more.btn.textContent = `view all ${tier} (${tierMatches.length})`;
+            }
+          }
+        });
+        if (pager) pager.hidden = true;
+      } else {
+        // Filtered or search mode: hide "view all" buttons and paginate across matching results
+        moreButtons.forEach(({ wrap }) => {
+          wrap.hidden = true;
+        });
+        totalPages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
+        currentPage = Math.min(Math.max(1, currentPage), totalPages);
+        const start = (currentPage - 1) * PAGE_SIZE;
+        matched.slice(start, start + PAGE_SIZE).forEach((it) => {
+          it.hidden = false;
+        });
+        sections.forEach((sec) => {
+          sec.hidden = sec.querySelector('[data-app-item]:not([hidden])') === null;
+        });
+        if (pager) {
+          pager.hidden = matched.length <= PAGE_SIZE;
+          if (pageInfo) pageInfo.textContent = `page ${currentPage} of ${totalPages}`;
+          if (pagePrev) pagePrev.disabled = currentPage <= 1;
+          if (pageNext) pageNext.disabled = currentPage >= totalPages;
+        }
+      }
 
       if (countEl) {
+        const base =
+          matched.length === 1 ? '1 verified entry' : `${matched.length} verified entries`;
         countEl.textContent =
-          visible === 1 ? '1 verified entry' : `${visible} verified entries`;
+          !groupedMode && totalPages > 1
+            ? `${base} (page ${currentPage} of ${totalPages})`
+            : groupedMode
+            ? `${base} (up to ${MAX_PER_CATEGORY} per tier)`
+            : base;
       }
 
       if (emptyBox) {
-        emptyBox.hidden = visible > 0;
-        if (visible === 0) {
+        emptyBox.hidden = matched.length > 0;
+        if (matched.length === 0) {
           if (queryLabel) queryLabel.textContent = rawQuery || 'this app';
           if (issueLink) issueLink.setAttribute('href', buildIssueUrl(rawQuery));
         }
@@ -180,15 +259,33 @@
     };
 
     if (appSearch) {
-      appSearch.addEventListener('input', applyFilter);
+      appSearch.addEventListener('input', () => {
+        currentPage = 1;
+        applyFilter();
+      });
     }
     tierBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         activeTier = btn.getAttribute('data-tier') || 'all';
+        currentPage = 1;
         tierBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
         applyFilter();
       });
     });
+    if (pagePrev) {
+      pagePrev.addEventListener('click', () => {
+        if (currentPage > 1) {
+          currentPage -= 1;
+          applyFilter();
+        }
+      });
+    }
+    if (pageNext) {
+      pageNext.addEventListener('click', () => {
+        currentPage += 1;
+        applyFilter();
+      });
+    }
 
     applyFilter();
   }

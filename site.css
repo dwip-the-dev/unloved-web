@@ -752,6 +752,11 @@ a:hover {
   text-underline-offset: 0.25em;
 }
 
+.filter-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -949,6 +954,26 @@ tr:last-child td {
   border-style: dashed;
   border-color: var(--color-rule-2);
   color: var(--color-muted);
+}
+
+.tier-more {
+  margin-top: var(--space-md);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.pager__info {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .empty-request {
