@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How It Works | Unloved</title>
+  <meta name="description" content="Inside Unloved's 27-crate Rust HLE pipeline: pure-Rust DMG extraction, Mach-O loader, dyld linker, ObjC/Swift ABI, CPU Metal, Flutter bridge, and Wayland presentation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__left">
+        <a class="brand" href="./index.html">unloved</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="./compatibility.html">compatibility</a>
+          <a href="./compare.html">vs darling</a>
+          <a href="./how-it-works.html" aria-current="page">how it works</a>
+        </nav>
+      </div>
+      <div class="topbar__right">
+        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3" rel="noopener">v0.3</a>
+        <a class="star-link" href="https://github.com/dwip-the-dev/unloved" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5l1.95 4 4.4.65-3.18 3.1.75 4.38L8 11.55l-3.92 2.08.75-4.38-3.18-3.1 4.4-.65L8 1.5z"/></svg>
+          <span data-github-stars>star on github</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1>No VM. Just ABI translation.</h1>
+        <p>Mach-O maps into Linux user space; frameworks route to Rust HLE crates.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="band__head">
+          <h2>Execution pipeline</h2>
+          <p>Pure ASCII (+ - |) so every glyph stays Martian Mono.</p>
+        </div>
+
+        <pre class="ascii-box" aria-label="Unloved execution pipeline diagram">+------------------------------------------------------------------------+
+|  input: LocalSend-1.19.1.dmg  |  Application.app  |  Mach-O binary     |
++------------------------------------------------------------------------+
+                                |
+                                v
++------------------+    +---------------+    +---------------------------+
+| unloved-dmg      | -> | unloved-macho | -> | unloved-loader            |
+| UDIF + zlib      |    | goblin parser |    | mmap + BSS + mprotect     |
+| HFS+/HFSX B-tree |    | safe, no exec |    | LC_MAIN / VA translation  |
++------------------+    +---------------+    +---------------------------+
+                                                          |
+                                                          v
++------------------------------------------------------------------------+
+| unloved-linker: @rpath, export trie, chained fixups, tagged dlopen     |
++------------------------------------------------------------------------+
+         |                              |                         |
+         v                              v                         v
++--------------------+    +-------------------------+    +---------------+
+| darwin / mach /    |    | objc / swift / CF /     |    | metal / CG /  |
+| syscall / net /    |    | Foundation / SwiftUI /  |    | CoreText /    |
+| Security (epoll)   |    | SwiftData / AppIntents  |    | AppKit / NIB  |
++--------------------+    +-------------------------+    +---------------+
+                                        |
+                                        v
++------------------------------------------------------------------------+
+| Linux host: winit (Wayland/X11) | wgpu (Vulkan/GL) | kdialog | wl-copy |
++------------------------------------------------------------------------+</pre>
+      </div>
+    </section>
+
+    <section class="band band--alt">
+      <div class="container">
+        <div class="band__head">
+          <h2>Real boot trace</h2>
+          <p>Stdout from LocalSend.app on Linux x86_64 with Intel HD 510.</p>
+        </div>
+
+        <div class="session">
+          <div class="session__head">
+            <span>unloved run LocalSend.app</span>
+            <span>wayland / vulkan</span>
+          </div>
+          <pre class="session__pre" data-type-session><span class="dim">$</span> ./target/release/unloved run LocalSend.app
+<span class="ok"> INFO</span> Host: linux x86_64 | Guest: macOS x86_64
+<span class="ok"> INFO</span> Loaded 26 image(s) (92373 rebased, 8073 bound, 375 init)
+<span class="ok"> INFO</span> Installed host bridge for FlutterRunLoop
+<span class="ok"> INFO</span> wgpu: Intel(R) HD Graphics 510 (SKL GT1) (Vulkan)
+<span class="ok"> INFO</span> Opened window 'LocalSend' (1000x700, wgpu)
+flutter: [INFO] [Server] Started (Port: 53317, HTTPS only)
+flutter: [INFO] [Discovery] Fresh Banana (192.168.1.186)
+<span class="ok"> INFO</span> File panel selected 1 path(s)
+flutter: [INFO] [Send] Transfer finished successfully.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="band__head">
+          <h2>CLI synopsis</h2>
+          <p>Works against Mach-O binaries, .app bundles, and .dmg images.</p>
+        </div>
+
+        <div class="synopsis">
+          <div class="synopsis__row">
+            <div class="synopsis__cmd">unloved run <span class="arg">&lt;path&gt;</span></div>
+            <div class="synopsis__desc">Boot a Mach-O, .app, or .dmg (--app, --no-cache).</div>
+          </div>
+          <div class="synopsis__row">
+            <div class="synopsis__cmd">unloved inspect <span class="arg">&lt;path&gt;</span></div>
+            <div class="synopsis__desc">Parse headers, commands, segments (--all-slices, --json).</div>
+          </div>
+          <div class="synopsis__row">
+            <div class="synopsis__cmd">unloved deps <span class="arg">&lt;path&gt;</span></div>
+            <div class="synopsis__desc">List linked dylibs and framework dependencies.</div>
+          </div>
+          <div class="synopsis__row">
+            <div class="synopsis__cmd">unloved compatibility <span class="arg">&lt;path&gt;</span></div>
+            <div class="synopsis__desc">Report HLE symbol coverage before running.</div>
+          </div>
+          <div class="synopsis__row">
+            <div class="synopsis__cmd">unloved system-info</div>
+            <div class="synopsis__desc">Print host architecture and display backend.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="footer__brand">unloved</div>
+        <div class="footer__links">
+          <a href="https://github.com/dwip-the-dev/unloved" rel="noopener">runtime repo</a>
+          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3" rel="noopener">v0.3 release</a>
+          <a href="./compatibility.html">compatibility</a>
+          <a href="./compare.html">vs darling</a>
+          <a href="mailto:dwipbiswas@yahoo.com">dwipbiswas@yahoo.com</a>
+        </div>
+      </div>
+      <div class="footer__meta">
+        <span>dual-licensed MIT OR Apache-2.0</span>
+        <span>contact dwipbiswas@yahoo.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>

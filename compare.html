@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unloved vs Darling | Unloved</title>
+  <meta name="description" content="A blunt, affectionate, technical comparison between Unloved and Darling: user-space Rust HLE vs XNU kernel module, sysroot size, DMG support, Flutter, SwiftUI, and low-end hardware.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__left">
+        <a class="brand" href="./index.html">unloved</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="./compatibility.html">compatibility</a>
+          <a href="./compare.html" aria-current="page">vs darling</a>
+          <a href="./how-it-works.html">how it works</a>
+        </nav>
+      </div>
+      <div class="topbar__right">
+        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3" rel="noopener">v0.3</a>
+        <a class="star-link" href="https://github.com/dwip-the-dev/unloved" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5l1.95 4 4.4.65-3.18 3.1.75 4.38L8 11.55l-3.92 2.08.75-4.38-3.18-3.1 4.4-.65L8 1.5z"/></svg>
+          <span data-github-stars>star on github</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Skip the kernel module. Draw pixels.</h1>
+        <p>Darling spent ten years building Darwin; we skipped the 40 GB sysroot.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="band__head">
+          <h2>The architectural diff</h2>
+          <p>Same destination, completely opposite tolerance for ceremony.</p>
+        </div>
+
+        <div class="diff" role="region" aria-label="Unified diff comparing Darling and Unloved">
+          <div class="diff__head">
+            <span>--- a/darling</span>
+            <span>+++ b/unloved</span>
+          </div>
+          <ol class="diff__rows">
+            <li class="diff__row diff__row--ctx"><span class="diff__ln">1</span><span class="diff__sig"> </span><span class="diff__text">@@ runtime model @@</span></li>
+            <li class="diff__row diff__row--del"><span class="diff__ln">2</span><span class="diff__sig">-</span><span class="diff__text">fake XNU kernel module sweating through kernel updates</span></li>
+            <li class="diff__row diff__row--add"><span class="diff__ln">3</span><span class="diff__sig">+</span><span class="diff__text">user-space Rust binary, zero kernel module, zero root</span></li>
+            <li class="diff__row diff__row--ctx"><span class="diff__ln">4</span><span class="diff__sig"> </span><span class="diff__text">@@ disk tax @@</span></li>
+            <li class="diff__row diff__row--del"><span class="diff__ln">5</span><span class="diff__sig">-</span><span class="diff__text">huge Darwin chroot sysroot just to admire ls</span></li>
+            <li class="diff__row diff__row--add"><span class="diff__ln">6</span><span class="diff__sig">+</span><span class="diff__text">27 focused Rust crates implementing what apps call</span></li>
+            <li class="diff__row diff__row--ctx"><span class="diff__ln">7</span><span class="diff__sig"> </span><span class="diff__text">@@ desktop apps @@</span></li>
+            <li class="diff__row diff__row--del"><span class="diff__ln">8</span><span class="diff__sig">-</span><span class="diff__text">mount DMGs outside, pray Cocoa branch builds</span></li>
+            <li class="diff__row diff__row--add"><span class="diff__ln">9</span><span class="diff__sig">+</span><span class="diff__text">unloved run LocalSend-1.19.1.dmg works directly</span></li>
+            <li class="diff__row diff__row--add"><span class="diff__ln">10</span><span class="diff__sig">+</span><span class="diff__text">Flutter, Metal, and SwiftUI live on Intel HD 510</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--alt">
+      <div class="container">
+        <div class="band__head">
+          <h2>Head to head</h2>
+          <p>Including where Darling genuinely leads today.</p>
+        </div>
+
+        <div class="table-wrap table-wrap--stack">
+          <table>
+            <thead>
+              <tr>
+                <th>axis</th>
+                <th>Darling</th>
+                <th>Unloved v0.3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="axis">Runtime</td>
+                <td data-label="darling">XNU layer, chroot prefix</td>
+                <td data-label="unloved">Pure user-space Rust HLE</td>
+              </tr>
+              <tr>
+                <td data-label="axis">Language</td>
+                <td data-label="darling">C, C++, ObjC, Asm</td>
+                <td data-label="unloved">Rust + tiny x86_64 asm thunks</td>
+              </tr>
+              <tr>
+                <td data-label="axis">Footprint</td>
+                <td data-label="darling">Multi-GB Darwin prefix</td>
+                <td data-label="unloved">One binary, zero sysroot</td>
+              </tr>
+              <tr>
+                <td data-label="axis">.dmg launch</td>
+                <td data-label="darling">External tools</td>
+                <td data-label="unloved">Built-in UDIF + zlib + HFS+</td>
+              </tr>
+              <tr>
+                <td data-label="axis">GUI apps</td>
+                <td data-label="darling">CLI-first, X11 Cocoa branches</td>
+                <td data-label="unloved">LocalSend (functional), Maccy (partial)</td>
+              </tr>
+              <tr>
+                <td data-label="axis">SwiftUI</td>
+                <td data-label="darling">Not a focus</td>
+                <td data-label="unloved">Active crates, 2,579/2,579 symbols</td>
+              </tr>
+              <tr>
+                <td data-label="axis">Low-end GPU</td>
+                <td data-label="darling">Heavy setup overhead</td>
+                <td data-label="unloved">Smooth on Intel HD 510 (Vulkan)</td>
+              </tr>
+              <tr>
+                <td data-label="axis">CLI breadth</td>
+                <td data-label="darling">Ahead: deeper Darwin shell</td>
+                <td data-label="unloved">Behind: GUI-app driven</td>
+              </tr>
+              <tr>
+                <td data-label="axis">32-bit / Mach</td>
+                <td data-label="darling">Ahead: deeper Mach sim</td>
+                <td data-label="unloved">Behind: 64-bit x86_64 only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container action-strip">
+        <div>
+          <h2>Built by chasing real apps.</h2>
+          <p style="margin-top: var(--space-md);">Pick one target, hit zero missing symbols, wire native Linux backends, ship.</p>
+          <div class="action-strip__btns">
+            <a class="btn btn--primary" href="./compatibility.html">compatibility matrix</a>
+            <a class="btn btn--quiet" href="./how-it-works.html">architecture</a>
+          </div>
+        </div>
+        <ul class="notes">
+          <li><span class="idx">01</span><span><strong>v0.1:</strong> LocalSend.app, 67 ms transfer.</span></li>
+          <li><span class="idx">02</span><span><strong>v0.2:</strong> Pure-Rust .dmg runner.</span></li>
+          <li><span class="idx">03</span><span><strong>v0.3:</strong> Maccy 2.8.0 SwiftUI + Wayland clip.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="footer__brand">unloved</div>
+        <div class="footer__links">
+          <a href="https://github.com/dwip-the-dev/unloved" rel="noopener">runtime repo</a>
+          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3" rel="noopener">v0.3 release</a>
+          <a href="./compatibility.html">compatibility</a>
+          <a href="./how-it-works.html">how it works</a>
+          <a href="mailto:dwipbiswas@yahoo.com">dwipbiswas@yahoo.com</a>
+        </div>
+      </div>
+      <div class="footer__meta">
+        <span>dual-licensed MIT OR Apache-2.0</span>
+        <span>contact dwipbiswas@yahoo.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>

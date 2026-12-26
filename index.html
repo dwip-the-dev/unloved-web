@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unloved | macOS Apps on Linux, Without the VM</title>
+  <meta name="description" content="Unloved is a 27-crate Rust compatibility runtime that runs unmodified x86_64 macOS apps and .dmg images directly on Linux with zero kernel module and zero macOS sysroot.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__left">
+        <a class="brand" href="./index.html" aria-current="page">unloved</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="./compatibility.html">compatibility</a>
+          <a href="./compare.html">vs darling</a>
+          <a href="./how-it-works.html">how it works</a>
+        </nav>
+      </div>
+      <div class="topbar__right">
+        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3">v0.3</a>
+        <a class="star-link" href="https://github.com/dwip-the-dev/unloved" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5l1.95 4 4.4.65-3.18 3.1.75 4.38L8 11.55l-3.92 2.08.75-4.38-3.18-3.1 4.4-.65L8 1.5z"/></svg>
+          <span data-github-stars>star on github</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1>macOS apps on Linux. No VM.</h1>
+          <p class="hero__lede">27 Rust crates running x86_64 Mach-O apps and .dmg images on Wayland.</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3" rel="noopener">download v0.3</a>
+            <a class="btn btn--quiet" href="./compatibility.html">app compatibility</a>
+          </div>
+
+          <div class="well" data-well>
+            <div class="well__tabs" role="tablist" aria-label="Quick start commands">
+              <button class="well__tab" type="button" role="tab" id="tab-dmg" aria-controls="panel-dmg" aria-selected="true">run .dmg</button>
+              <button class="well__tab" type="button" role="tab" id="tab-app" aria-controls="panel-app" aria-selected="false" tabindex="-1">run .app</button>
+              <button class="well__tab" type="button" role="tab" id="tab-build" aria-controls="panel-build" aria-selected="false" tabindex="-1">cargo build</button>
+            </div>
+            <div class="well__body" role="tabpanel" id="panel-dmg" aria-labelledby="tab-dmg">
+              <pre class="well__cmd"><span class="prompt">$ </span><code>unloved run LocalSend-1.19.1.dmg</code></pre>
+              <button class="copy-btn" type="button" data-copy-target="unloved run LocalSend-1.19.1.dmg" aria-label="Copy command"></button>
+            </div>
+            <div class="well__body" role="tabpanel" id="panel-app" aria-labelledby="tab-app" hidden>
+              <pre class="well__cmd"><span class="prompt">$ </span><code>unloved run /path/to/LocalSend.app</code></pre>
+              <button class="copy-btn" type="button" data-copy-target="unloved run /path/to/LocalSend.app" aria-label="Copy command"></button>
+            </div>
+            <div class="well__body" role="tabpanel" id="panel-build" aria-labelledby="tab-build" hidden>
+              <pre class="well__cmd"><span class="prompt">$ </span><code>cargo build --release -p unloved-cli</code></pre>
+              <button class="copy-btn" type="button" data-copy-target="cargo build --release -p unloved-cli" aria-label="Copy command"></button>
+            </div>
+          </div>
+
+          <p class="hero__facts">MIT OR Apache-2.0, Linux x86_64, pure user-space HLE</p>
+        </div>
+
+        <div class="art" aria-label="Fractured heart glyph mosaic rendered from Unloved runtime symbols">
+          <canvas data-glyph-canvas aria-hidden="true"></canvas>
+          <pre class="art__fallback" aria-hidden="true">              0xFEEDFAC                     F.L
+          C_SEGMENT_64.LC_M           AIN.objc_msgSen
+        d.swift_retain.swift_r     elease.unloved_dmg.k
+       queue.kevent.IOSurface.FlutterRunLoop.wl-paste.wl-
+     copy.kdialog.wgpu.Vulkan.N  SPasteboard.SwiftUI.View.
+     ModelContext.FloatingPanel  RootView.Darwin.Mach-O.HFS
+    +.UDIF.__swift5_proto.0xFE   EDFACF.LC_SEGMENT_64.LC_MAI
+    N.objc_msgSend.swift_retain  .swift_release.unloved_dmg.
+   kqueue.kevent.IOSurface.Flut   terRunLoop.wl-paste.wl-copy
+   .kdialog.wgpu.Vulkan.NSPasteb  oard.SwiftUI.View.ModelCont
+   ext.FloatingPanelRootView.Dar   win.Mach-O.HFS+.UDIF.__swi
+   ft5_proto.0xFEEDFACF.LC_SEGMEN  T_64.LC_MAIN.objc_msgSend.
+    swift_retain.swift_release.un  loved_dmg.kqueue.kevent.I
+    OSurface.FlutterRunLoop.wl-p   aste.wl-copy.kdialog.wgpu
+     .Vulkan.NSPasteboard.SwiftU  I.View.ModelContext.Floati
+     ngPanelRootView.Darwin.Mac  h-O.HFS+.UDIF.__swift5_pro
+      to.0xFEEDFACF.LC_SEGMENT_  64.LC_MAIN.objc_msgSend.s
+       wift_retain.swift_relea  se.unloved_dmg.kqueue.kev
+        ent.IOSurface.FlutterR unLoop.wl-paste.wl-copy.kd
+         ialog.wgpu.Vulkan.NS  Pasteboard.SwiftUI.View.
+          ModelContext.Floatin  gPanelRootView.Darwin.
+           Mach-O.HFS+.UDIF.__  swift5_proto.0xFEEDFA
+             CF.LC_SEGMENT_64.L C_MAIN.objc_msgSend.
+               swift_retain.swi  ft_release.unlove
+                d_dmg.kqueue.kev ent.IOSurface.F
+                  lutterRunLoop.  wl-paste.wl-
+                     copy.kdialo g.wgpu.Vulk
+                       an.NSPast eboard.Sw
+                          iftUI. View.M
+                            ode  lCon
+                              t  e</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" data-reveal>
+      <div class="container">
+        <div class="band__head">
+          <h2>Measured on real hardware.</h2>
+          <p>Every figure below comes straight from verified runs on Linux x86_64 with zero emulation farm.</p>
+        </div>
+        <div class="figures">
+          <div class="figure-cell">
+            <span class="figure">27</span>
+            <span class="figure-note"># rust crates in workspace</span>
+          </div>
+          <div class="figure-cell">
+            <span class="figure">67 ms</span>
+            <span class="figure-note"># PC to phone HTTPS transfer</span>
+          </div>
+          <div class="figure-cell">
+            <span class="figure">18 ms</span>
+            <span class="figure-note"># phone to PC multi-file</span>
+          </div>
+          <div class="figure-cell">
+            <span class="figure">2,579</span>
+            <span class="figure-note"># Maccy symbols resolved (0 miss)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--alt" data-reveal>
+      <div class="container">
+        <div class="band__head">
+          <h2>What you get to delete.</h2>
+          <p>If Darling is a ten-year committee meeting trying to run ls in a chroot, Unloved skipped the seminar and shipped pixels.</p>
+        </div>
+
+        <div class="diff" role="region" aria-label="Comparison diff between Darling and Unloved">
+          <div class="diff__head">
+            <span>--- a/darling</span>
+            <span>+++ b/unloved</span>
+          </div>
+          <ol class="diff__rows">
+            <li class="diff__row diff__row--ctx"><span class="diff__ln">1</span><span class="diff__sig"> </span><span class="diff__text">@@ running a modern macOS desktop app on Linux @@</span></li>
+            <li class="diff__row diff__row--del"><span class="diff__ln">2</span><span class="diff__sig">-</span><span class="diff__text">a fake XNU kernel module that sweats on every kernel bump</span></li>
+            <li class="diff__row diff__row--del"><span class="diff__ln">3</span><span class="diff__sig">-</span><span class="diff__text">a 40 GB Darwin sysroot just to admire ls in a chroot</span></li>
+            <li class="diff__row diff__row--add"><span class="diff__ln">4</span><span class="diff__sig">+</span><span class="diff__text">plain Linux user-space Rust binary, zero root, zero sysroot</span></li>
+            <li class="diff__row diff__row--add"><span class="diff__ln">5</span><span class="diff__sig">+</span><span class="diff__text">pure-Rust .dmg runner: unloved run LocalSend-1.19.1.dmg</span></li>
+            <li class="diff__row diff__row--add"><span class="diff__ln">6</span><span class="diff__sig">+</span><span class="diff__text">Flutter + Swift + Metal + SwiftUI talking to Wayland and kdialog</span></li>
+          </ol>
+        </div>
+
+        <div class="action-strip__btns">
+          <a class="btn btn--quiet" href="./compare.html">full darling comparison</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" data-reveal>
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2>Runs smooth on low-end PCs.</h2>
+            <p style="margin-top: var(--space-md);">No 32 GB Mac mini, no nested VM chewing half your RAM, no hardware passthrough gymnastics. LocalSend renders Light and Dark Mode, scrolling, dialogs, and HTTPS transfers cleanly on entry-level integrated graphics.</p>
+            <ul class="spec-list" style="margin-top: var(--space-xl);">
+              <li><span class="k">tested GPU</span><span class="v">Intel(R) HD Graphics 510 (SKL GT1)</span></li>
+              <li><span class="k">backend</span><span class="v">Vulkan via wgpu (softbuffer fallback)</span></li>
+              <li><span class="k">display</span><span class="v">Wayland and X11 via winit</span></li>
+              <li><span class="k">host OS</span><span class="v">Linux x86_64, zero kernel module</span></li>
+              <li><span class="k">native glue</span><span class="v">kdialog / zenity, wl-paste / wl-copy</span></li>
+            </ul>
+          </div>
+          <pre class="ascii-box" aria-label="Compact Unloved stack diagram">+----------------------------------------+
+|  .dmg / .app / Mach-O x86_64           |
++----------------------------------------+
+                   |
+                   v
++----------------------------------------+
+|  unloved-dmg + macho + loader + linker |
+|  (UDIF/HFS+, chained fixups, dlopen)   |
++----------------------------------------+
+                   |
+                   v
++----------------------------------------+
+|  darwin + mach + objc + swift + metal  |
+|  CoreText + AppKit + SwiftUI + Data    |
++----------------------------------------+
+                   |
+                   v
++----------------------------------------+
+|  winit + wgpu + epoll + POSIX sockets  |
++----------------------------------------+</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--alt" data-reveal>
+      <div class="container action-strip">
+        <div>
+          <h2>Try v0.3 or star the repo.</h2>
+          <p style="margin-top: var(--space-md);">Built in the open, dual-licensed MIT OR Apache-2.0, documented honestly down to the last warning. Questions, weird crashes, or app targets: write directly to <a href="mailto:dwipbiswas@yahoo.com">dwipbiswas@yahoo.com</a>.</p>
+          <div class="action-strip__btns">
+            <a class="btn btn--primary" href="https://github.com/dwip-the-dev/unloved" rel="noopener">star on github</a>
+            <a class="btn btn--quiet" href="./how-it-works.html">how it works</a>
+          </div>
+        </div>
+        <div class="session">
+          <div class="session__head">
+            <span>verified targets (v0.3)</span>
+            <span>x86_64</span>
+          </div>
+          <pre class="session__pre"><span class="ok">ok</span>  LocalSend.app          Flutter + Metal + mTLS
+<span class="ok">ok</span>  LocalSend-1.19.1.dmg   pure-Rust UDIF + HFS+
+<span class="dim">wip</span> Maccy 2.8.0            2579/2579 sym, live clip
+<span class="ok">ok</span>  hello_macos            LC_MAIN + libSystem
+<span class="ok">ok</span>  ObjC / Foundation      msgSend + ARC + CF/NS
+<span class="dim">ro</span>  ARM64 slices           inspection only</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="footer__brand">unloved</div>
+        <div class="footer__links">
+          <a href="https://github.com/dwip-the-dev/unloved" rel="noopener">runtime repo</a>
+          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3" rel="noopener">v0.3 release</a>
+          <a href="./compatibility.html">compatibility</a>
+          <a href="./compare.html">vs darling</a>
+          <a href="./how-it-works.html">how it works</a>
+          <a href="mailto:dwipbiswas@yahoo.com">dwipbiswas@yahoo.com</a>
+        </div>
+      </div>
+      <div class="footer__meta">
+        <span>dual-licensed MIT OR Apache-2.0</span>
+        <span>made for apps that were never meant to run here</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/glyph-data.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compatibility Matrix | Unloved</title>
+  <meta name="description" content="Verified macOS app compatibility status for Unloved v0.3 on Linux x86_64, subsystem coverage across 27 Rust crates, and honest known limitations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__left">
+        <a class="brand" href="./index.html">unloved</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="./compatibility.html" aria-current="page">compatibility</a>
+          <a href="./compare.html">vs darling</a>
+          <a href="./how-it-works.html">how it works</a>
+        </nav>
+      </div>
+      <div class="topbar__right">
+        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3" rel="noopener">v0.3</a>
+        <a class="star-link" href="https://github.com/dwip-the-dev/unloved" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5l1.95 4 4.4.65-3.18 3.1.75 4.38L8 11.55l-3.92 2.08.75-4.38-3.18-3.1 4.4-.65L8 1.5z"/></svg>
+          <span data-github-stars>star on github</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1>What actually runs right now.</h1>
+        <p>Verified logs on Linux x86_64. No fake checkmarks or blank-window wins.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="band__head">
+          <h2>Application matrix</h2>
+          <p>Filter by verified runtime state or guest slice architecture.</p>
+        </div>
+
+        <div class="filter-bar" data-filter-group role="group" aria-label="Filter applications">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">all (7)</button>
+          <button class="filter-btn" type="button" data-filter="functional" aria-pressed="false">functional (5)</button>
+          <button class="filter-btn" type="button" data-filter="partial" aria-pressed="false">partial (1)</button>
+          <button class="filter-btn" type="button" data-filter="inspect" aria-pressed="false">inspect (1)</button>
+          <button class="filter-btn" type="button" data-filter="x86_64" aria-pressed="false">x86_64</button>
+          <button class="filter-btn" type="button" data-filter="arm64" aria-pressed="false">arm64</button>
+        </div>
+
+        <div class="table-wrap table-wrap--stack">
+          <table>
+            <thead>
+              <tr>
+                <th>application</th>
+                <th>stack</th>
+                <th>arch</th>
+                <th>status</th>
+                <th>verified notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-app-row data-status="functional" data-arch="x86_64">
+                <td data-label="app">LocalSend.app 1.19.1</td>
+                <td data-label="stack">Flutter, Swift, Metal</td>
+                <td data-label="arch">x86_64</td>
+                <td data-label="status"><span class="status-tag status-tag--ok">functional</span></td>
+                <td data-label="notes">26 images loaded. Light/Dark UI, kdialog picker, LAN discovery, mTLS transfers: 67 ms out, 18 ms in.</td>
+              </tr>
+              <tr data-app-row data-status="functional" data-arch="x86_64">
+                <td data-label="app">LocalSend-1.19.1.dmg</td>
+                <td data-label="stack">UDIF, zlib, HFS+</td>
+                <td data-label="arch">x86_64</td>
+                <td data-label="status"><span class="status-tag status-tag--ok">functional</span></td>
+                <td data-label="notes">Boots directly via unloved-dmg with zero 7z, zero mount, zero root. Cached in XDG cache.</td>
+              </tr>
+              <tr data-app-row data-status="partial" data-arch="x86_64">
+                <td data-label="app">Maccy 2.8.0</td>
+                <td data-label="stack">SwiftUI, SwiftData</td>
+                <td data-label="arch">x86_64</td>
+                <td data-label="status"><span class="status-tag status-tag--partial">partial</span></td>
+                <td data-label="notes">2,579/2,579 symbols resolved. 66 Views found, live View.body eval, Wayland clipboard window (64 Views WIP).</td>
+              </tr>
+              <tr data-app-row data-status="functional" data-arch="x86_64">
+                <td data-label="app">hello_macos</td>
+                <td data-label="stack">C, libSystem</td>
+                <td data-label="arch">x86_64</td>
+                <td data-label="status"><span class="status-tag status-tag--ok">functional</span></td>
+                <td data-label="notes">Runs via LC_MAIN, prints output, exits with correct status.</td>
+              </tr>
+              <tr data-app-row data-status="functional" data-arch="x86_64">
+                <td data-label="app">Objective-C test</td>
+                <td data-label="stack">ARC, Blocks, msgSend</td>
+                <td data-label="arch">x86_64</td>
+                <td data-label="status"><span class="status-tag status-tag--ok">functional</span></td>
+                <td data-label="notes">Exercises x86_64 msgSend trampolines, weak refs, and associated objects.</td>
+              </tr>
+              <tr data-app-row data-status="functional" data-arch="x86_64">
+                <td data-label="app">Foundation test</td>
+                <td data-label="stack">CF/NS bridging</td>
+                <td data-label="arch">x86_64</td>
+                <td data-label="status"><span class="status-tag status-tag--ok">functional</span></td>
+                <td data-label="notes">NSString, @“…” literals, NSMutableArray, NSProcessInfo, NSLog, autoreleasepool.</td>
+              </tr>
+              <tr data-app-row data-status="inspect" data-arch="arm64">
+                <td data-label="app">Apple Silicon apps</td>
+                <td data-label="stack">Mach-O ARM64 slice</td>
+                <td data-label="arch">arm64</td>
+                <td data-label="status"><span class="status-tag status-tag--muted">inspect only</span></td>
+                <td data-label="notes">unloved inspect and deps parse safely. Execution planned later.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--alt">
+      <div class="container">
+        <div class="split">
+          <div>
+            <h2>Maccy 2.8.0 live capture</h2>
+            <p style="margin-top: var(--space-md);">Unretouched Linux Wayland window running Maccy 2.8.0 on Unloved v0.3 with live wl-paste items and focused search.</p>
+            <ul class="spec-list" style="margin-top: var(--space-xl);">
+              <li><span class="k">symbols</span><span class="v">2,579 / 2,579 resolved</span></li>
+              <li><span class="k">views</span><span class="v">66 found via __swift5_proto</span></li>
+              <li><span class="k">pasteboard</span><span class="v">Wayland wl-paste and wl-copy</span></li>
+              <li><span class="k">hotkeys</span><span class="v">Carbon hotkeys wired to winit</span></li>
+              <li><span class="k">remaining</span><span class="v">AttributeGraph lowering (64 views)</span></li>
+            </ul>
+          </div>
+          <figure class="capture">
+            <img src="./assets/maccy-v0.3.png" width="450" height="800" alt="Unretouched capture of Maccy 2.8.0 running on Unloved v0.3 showing FloatingPanelRootView (2 evaluated / 66 discovered), a search field, and a live Wayland clipboard item.">
+            <figcaption>Maccy 2.8.0 on Unloved v0.3, Linux x86_64 Wayland (450x800).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="band__head">
+          <h2>Honest limitations</h2>
+          <p>Unsupported paths fail loudly with explicit diagnostics.</p>
+        </div>
+
+        <ul class="notes">
+          <li><span class="idx">01</span><span><strong>No kernel sandbox.</strong> Guest code shares the Linux user-space process.</span></li>
+          <li><span class="idx">02</span><span><strong>DMG limits.</strong> LZFSE, bzip2, ADC, LZMA, and APFS return unsupported errors.</span></li>
+          <li><span class="idx">03</span><span><strong>Refused binaries.</strong> FairPlay (cryptid != 0), 32-bit, and big-endian Mach-O are rejected.</span></li>
+          <li><span class="idx">04</span><span><strong>Allocator.</strong> unloved-cli uses jemalloc while a glibc heap bug is isolated.</span></li>
+          <li><span class="idx">05</span><span><strong>Minor warnings.</strong> Unused Auto Layout selectors, bplist00 Info.plist, and 6 optional _objc_* symbols.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="footer__brand">unloved</div>
+        <div class="footer__links">
+          <a href="https://github.com/dwip-the-dev/unloved" rel="noopener">runtime repo</a>
+          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3" rel="noopener">v0.3 release</a>
+          <a href="./compare.html">vs darling</a>
+          <a href="./how-it-works.html">how it works</a>
+          <a href="mailto:dwipbiswas@yahoo.com">dwipbiswas@yahoo.com</a>
+        </div>
+      </div>
+      <div class="footer__meta">
+        <span>dual-licensed MIT OR Apache-2.0</span>
+        <span>Linux x86_64, no macOS install required</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>
