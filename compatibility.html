@@ -51,9 +51,9 @@
         </div>
 
         <div class="filter-bar" data-filter-group role="group" aria-label="Filter applications">
-          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">all (7)</button>
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">all (8)</button>
           <button class="filter-btn" type="button" data-filter="functional" aria-pressed="false">functional (6)</button>
-          <button class="filter-btn" type="button" data-filter="partial" aria-pressed="false">partial (0)</button>
+          <button class="filter-btn" type="button" data-filter="partial" aria-pressed="false">partial (1)</button>
           <button class="filter-btn" type="button" data-filter="inspect" aria-pressed="false">inspect (1)</button>
           <button class="filter-btn" type="button" data-filter="x86_64" aria-pressed="false">x86_64</button>
           <button class="filter-btn" type="button" data-filter="arm64" aria-pressed="false">arm64</button>
@@ -91,6 +91,13 @@
                 <td data-label="arch">x86_64</td>
                 <td data-label="status"><span class="status-tag status-tag--ok">functional</span></td>
                 <td data-label="notes">2,579/2,579 symbols, 0 SwiftUI fallbacks. Light/Dark, Preview, Prefs, fuzzy search, pin/del, Wayland/X11 persistence, ^1..^9.</td>
+              </tr>
+              <tr data-app-row data-status="partial" data-arch="x86_64">
+                <td data-label="app">Stats 3.1.5</td>
+                <td data-label="stack">AppKit, SwiftUI, LevelDB</td>
+                <td data-label="arch">x86_64</td>
+                <td data-label="status"><span class="status-tag status-tag--muted">partial</span></td>
+                <td data-label="notes">All 10 frameworks, LevelDB, Linux telemetry, AppKit view renderer, and Stats Setup window boot; menu-bar integration and widget config loading remain on roadmap.</td>
               </tr>
               <tr data-app-row data-status="functional" data-arch="x86_64">
                 <td data-label="app">hello_macos</td>
