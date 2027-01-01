@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compatibility Matrix | Unloved</title>
-  <meta name="description" content="Verified macOS app compatibility status for Unloved v0.4.0 on Linux x86_64, subsystem coverage across 27 Rust crates, and honest known limitations.">
+  <meta name="description" content="Verified macOS app compatibility status for Unloved v0.5.0 on Linux x86_64, subsystem coverage across 27 Rust crates, and honest known limitations.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
         </nav>
       </div>
       <div class="topbar__right">
-        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.4.0" rel="noopener">v0.4.0</a>
+        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.5.0" rel="noopener">v0.5.0</a>
         <a class="star-link" href="https://github.com/dwip-the-dev/unloved" rel="noopener">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5l1.95 4 4.4.65-3.18 3.1.75 4.38L8 11.55l-3.92 2.08.75-4.38-3.18-3.1 4.4-.65L8 1.5z"/></svg>
           <span data-github-stars>star on github</span>
@@ -99,12 +99,19 @@
                 <td data-label="status"><span class="status-tag status-tag--muted">partial</span></td>
                 <td data-label="notes">All 10 frameworks, LevelDB, Linux telemetry, AppKit view renderer, and Stats Setup window boot; menu-bar integration and widget config loading remain on roadmap.</td>
               </tr>
-              <tr data-app-row data-status="partial" data-arch="x86_64">
+              <tr data-app-row data-status="functional" data-arch="x86_64">
                 <td data-label="app">CotEditor 7.2.1</td>
                 <td data-label="stack">APFS DMG, AppKit, Swift</td>
                 <td data-label="arch">x86_64</td>
-                <td data-label="status"><span class="status-tag status-tag--muted">partial</span></td>
-                <td data-label="notes">Boots from .dmg, opens Untitled and text files via NSDocumentController; line-number gutter, active-line highlight, selection, scrollbar, and full NSTextView keyboard/mouse/clipboard/scroll/save input.</td>
+                <td data-label="status"><span class="status-tag status-tag--ok">functional</span></td>
+                <td data-label="notes">0 warnings. APFS DMG boot, Untitled &amp; file open, Undo/Redo, Find bar (1/N), Option word edit, dirty title, clipboard &amp; Cmd/Ctrl+S save.</td>
+              </tr>
+              <tr data-app-row data-status="functional" data-arch="x86_64">
+                <td data-label="app">Itsycal 0.15.15</td>
+                <td data-label="stack">AppKit, Cocoa, EventKit</td>
+                <td data-label="arch">x86_64</td>
+                <td data-label="status"><span class="status-tag status-tag--ok">functional</span></td>
+                <td data-label="notes">610/610 symbols (Supported), 0 warnings. NSArgumentDomain, NSCalendar/NSDate, NSString varargs, NSStatusItem popup with live MoCalGrid card.</td>
               </tr>
               <tr data-app-row data-status="functional" data-arch="x86_64">
                 <td data-label="app">hello_macos</td>
@@ -144,8 +151,8 @@
       <div class="container">
         <div class="split">
           <div>
-            <h2>CotEditor 7.2.1 milestone</h2>
-            <p style="margin-top: var(--space-md);">Unmodified CotEditor 7.2.1 runs directly from its APFS `.dmg` on Unloved v0.4.0 with real split-view attachment, text storage sync, and native editor controls.</p>
+            <h2>CotEditor 7.2.1 &amp; Itsycal 0.15.15 (v0.5.0)</h2>
+            <p style="margin-top: var(--space-md);">Unmodified CotEditor 7.2.1 (Gold: Undo/Redo, Find bar, Option word edit, live dirty title, 0 warnings) and Itsycal 0.15.15 (Gold: 610/610 symbols, 0 warnings, real NSCalendar/NSDate + live MoCalGrid card) ship in Unloved v0.5.0 with zero workspace compiler warnings.</p>
             <ul class="spec-list" style="margin-top: var(--space-xl);">
               <li><span class="k">dmg</span><span class="v">pure-Rust UDIF + HFS+ + APFS</span></li>
               <li><span class="k">files</span><span class="v">Untitled + CLI file open (.txt)</span></li>
@@ -182,7 +189,7 @@
         <div class="footer__brand">unloved</div>
         <div class="footer__links">
           <a href="https://github.com/dwip-the-dev/unloved" rel="noopener">runtime repo</a>
-          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.4.0" rel="noopener">v0.4.0 release</a>
+          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.5.0" rel="noopener">v0.5.0 release</a>
           <a href="./compare.html">vs darling</a>
           <a href="./how-it-works.html">how it works</a>
           <a href="mailto:dwipbiswas@yahoo.com">dwipbiswas@yahoo.com</a>

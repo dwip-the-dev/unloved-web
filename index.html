@@ -26,7 +26,7 @@
         </nav>
       </div>
       <div class="topbar__right">
-        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.4.0" rel="noopener">v0.4.0</a>
+        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.5.0" rel="noopener">v0.5.0</a>
         <a class="star-link" href="https://github.com/dwip-the-dev/unloved" rel="noopener">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5l1.95 4 4.4.65-3.18 3.1.75 4.38L8 11.55l-3.92 2.08.75-4.38-3.18-3.1 4.4-.65L8 1.5z"/></svg>
           <span data-github-stars>star on github</span>
@@ -43,7 +43,7 @@
           <p class="hero__lede">27 Rust crates running x86_64 Mach-O apps and .dmg images on Wayland.</p>
 
           <div class="hero__actions">
-            <a class="btn btn--primary" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.4.0" rel="noopener">download v0.4.0</a>
+            <a class="btn btn--primary" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.5.0" rel="noopener">download v0.5.0</a>
             <a class="btn btn--quiet" href="./compatibility.html">app compatibility</a>
           </div>
 
@@ -119,7 +119,7 @@
             <span class="figure-note"># rust crates in workspace</span>
           </div>
           <div class="figure-cell">
-            <span class="figure">4</span>
+            <span class="figure">5</span>
             <span class="figure-note"># real macOS GUI apps running</span>
           </div>
           <div class="figure-cell">
@@ -158,20 +158,28 @@
             <span class="app-row__note">2,579/2,579 symbols, 0 SwiftUI fallbacks, Light/Dark, Preview, Prefs, fuzzy search, Wayland/X11.</span>
           </li>
           <li class="app-row">
+            <span class="tier-badge tier-badge--gold">gold</span>
+            <div class="app-row__main">
+              <strong>CotEditor 7.2.1</strong>
+              <span class="app-row__meta">APFS DMG / AppKit / Swift</span>
+            </div>
+            <span class="app-row__note">0 warnings, Undo/Redo, Find bar (1/N), Option word edit, dirty title, keyboard/mouse/clipboard/save.</span>
+          </li>
+          <li class="app-row">
+            <span class="tier-badge tier-badge--gold">gold</span>
+            <div class="app-row__main">
+              <strong>Itsycal 0.15.15</strong>
+              <span class="app-row__meta">AppKit / Cocoa / EventKit</span>
+            </div>
+            <span class="app-row__note">610/610 symbols, 0 warnings, NSStatusItem popup with live month/day MoCalGrid card and nav buttons.</span>
+          </li>
+          <li class="app-row">
             <span class="tier-badge tier-badge--silver">silver</span>
             <div class="app-row__main">
               <strong>Stats 3.1.5</strong>
               <span class="app-row__meta">AppKit / SwiftUI / LevelDB</span>
             </div>
             <span class="app-row__note">All 10 frameworks, Linux telemetry, Setup wizard, Dashboard, and CPU/RAM settings.</span>
-          </li>
-          <li class="app-row">
-            <span class="tier-badge tier-badge--silver">silver</span>
-            <div class="app-row__main">
-              <strong>CotEditor 7.2.1</strong>
-              <span class="app-row__meta">APFS DMG / AppKit / Swift</span>
-            </div>
-            <span class="app-row__note">Boots from .dmg, opens Untitled &amp; text files, line numbers, full keyboard/mouse/clipboard/save input.</span>
           </li>
         </ul>
         <div class="action-strip__btns">
@@ -214,7 +222,7 @@
         <div class="split">
           <div>
             <h2>Runs smooth on low-end PCs.</h2>
-            <p style="margin-top: var(--space-md);">No 32 GB Mac mini, no nested VM chewing half your RAM, no hardware passthrough gymnastics. LocalSend, Maccy, Stats, and CotEditor render cleanly on entry-level integrated graphics — Light and Dark Mode, telemetry, file editing, dialogs, and HTTPS transfers.</p>
+            <p style="margin-top: var(--space-md);">No 32 GB Mac mini, no nested VM chewing half your RAM, no hardware passthrough gymnastics. LocalSend, Maccy, CotEditor, Itsycal, and Stats render cleanly on entry-level integrated graphics — Light and Dark Mode, telemetry, file editing, calendar popups, dialogs, and HTTPS transfers.</p>
             <ul class="spec-list" style="margin-top: var(--space-xl);">
               <li><span class="k">tested GPU</span><span class="v">Intel(R) HD Graphics 510 (SKL GT1)</span></li>
               <li><span class="k">backend</span><span class="v">Vulkan via wgpu (softbuffer fallback)</span></li>
@@ -250,7 +258,7 @@
     <section class="band" data-reveal>
       <div class="container action-strip">
         <div>
-          <h2>Try v0.4.0 or star the repo.</h2>
+          <h2>Try v0.5.0 or star the repo.</h2>
           <p style="margin-top: var(--space-md);">Built in the open, dual-licensed MIT OR Apache-2.0, documented honestly down to the last warning. Questions, weird crashes, or app targets: write directly to <a href="mailto:dwipbiswas@yahoo.com">dwipbiswas@yahoo.com</a>.</p>
           <div class="action-strip__btns">
             <a class="btn btn--primary" href="https://github.com/dwip-the-dev/unloved" rel="noopener">star on github</a>
@@ -259,14 +267,15 @@
         </div>
         <div class="session">
           <div class="session__head">
-            <span>verified targets (v0.4.0)</span>
+            <span>verified targets (v0.5.0)</span>
             <span>x86_64</span>
           </div>
           <pre class="session__pre"><span class="ok">ok</span>  LocalSend.app          Flutter + Metal + mTLS
 <span class="ok">ok</span>  LocalSend-1.19.1.dmg   pure-Rust UDIF + HFS+
 <span class="ok">ok</span>  Maccy 2.8.0            Gold, 0 fallbacks, Dark
+<span class="ok">ok</span>  CotEditor 7.2.1        Gold, Find + Undo + APFS
+<span class="ok">ok</span>  Itsycal 0.15.15        Gold, 610/610, live grid
 <span class="ok">ok</span>  Stats 3.1.5            Silver, 10 frameworks
-<span class="ok">ok</span>  CotEditor 7.2.1        Silver, APFS + editor input
 <span class="ok">ok</span>  hello_macos            LC_MAIN + libSystem
 <span class="ok">ok</span>  ObjC / Foundation      msgSend + ARC + CF/NS
 <span class="dim">ro</span>  ARM64 slices           inspection only</pre>
@@ -281,7 +290,7 @@
         <div class="footer__brand">unloved</div>
         <div class="footer__links">
           <a href="https://github.com/dwip-the-dev/unloved" rel="noopener">runtime repo</a>
-          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.4.0" rel="noopener">v0.4.0 release</a>
+          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.5.0" rel="noopener">v0.5.0 release</a>
           <a href="./apps.html">apps</a>
           <a href="./compatibility.html">compat</a>
           <a href="./compare.html">vs darling</a>
