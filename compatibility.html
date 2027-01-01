@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compatibility Matrix | Unloved</title>
-  <meta name="description" content="Verified macOS app compatibility status for Unloved v0.3 on Linux x86_64, subsystem coverage across 27 Rust crates, and honest known limitations.">
+  <meta name="description" content="Verified macOS app compatibility status for Unloved v0.4.0 on Linux x86_64, subsystem coverage across 27 Rust crates, and honest known limitations.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
         </nav>
       </div>
       <div class="topbar__right">
-        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3.0" rel="noopener">v0.3.0</a>
+        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.4.0" rel="noopener">v0.4.0</a>
         <a class="star-link" href="https://github.com/dwip-the-dev/unloved" rel="noopener">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5l1.95 4 4.4.65-3.18 3.1.75 4.38L8 11.55l-3.92 2.08.75-4.38-3.18-3.1 4.4-.65L8 1.5z"/></svg>
           <span data-github-stars>star on github</span>
@@ -99,6 +99,13 @@
                 <td data-label="status"><span class="status-tag status-tag--muted">partial</span></td>
                 <td data-label="notes">All 10 frameworks, LevelDB, Linux telemetry, AppKit view renderer, and Stats Setup window boot; menu-bar integration and widget config loading remain on roadmap.</td>
               </tr>
+              <tr data-app-row data-status="partial" data-arch="x86_64">
+                <td data-label="app">CotEditor 7.2.1</td>
+                <td data-label="stack">APFS DMG, AppKit, Swift</td>
+                <td data-label="arch">x86_64</td>
+                <td data-label="status"><span class="status-tag status-tag--muted">partial</span></td>
+                <td data-label="notes">Boots from .dmg, opens Untitled and text files via NSDocumentController; line-number gutter, active-line highlight, selection, scrollbar, and full NSTextView keyboard/mouse/clipboard/scroll/save input.</td>
+              </tr>
               <tr data-app-row data-status="functional" data-arch="x86_64">
                 <td data-label="app">hello_macos</td>
                 <td data-label="stack">C, libSystem</td>
@@ -137,14 +144,14 @@
       <div class="container">
         <div class="split">
           <div>
-            <h2>Maccy 2.8.0 live capture</h2>
-            <p style="margin-top: var(--space-md);">Unretouched Linux Wayland capture of Maccy 2.8.0 on Unloved v0.3.0 in Dark Mode with pinned divider, timestamps, Preview pane, and Clear confirm.</p>
+            <h2>CotEditor 7.2.1 milestone</h2>
+            <p style="margin-top: var(--space-md);">Unmodified CotEditor 7.2.1 runs directly from its APFS `.dmg` on Unloved v0.4.0 with real split-view attachment, text storage sync, and native editor controls.</p>
             <ul class="spec-list" style="margin-top: var(--space-xl);">
-              <li><span class="k">symbols</span><span class="v">2,579 / 2,579 (0 fallbacks)</span></li>
-              <li><span class="k">views</span><span class="v">66 found via __swift5_proto</span></li>
-              <li><span class="k">features</span><span class="v">Light/Dark, Preview, Prefs, fuzzy</span></li>
-              <li><span class="k">shortcuts</span><span class="v">Tab, ^P, ^D, ^, prefs, ^1..^9</span></li>
-              <li><span class="k">storage</span><span class="v">Wayland/X11 + maccy_state.json</span></li>
+              <li><span class="k">dmg</span><span class="v">pure-Rust UDIF + HFS+ + APFS</span></li>
+              <li><span class="k">files</span><span class="v">Untitled + CLI file open (.txt)</span></li>
+              <li><span class="k">input</span><span class="v">caret, word/line select, drag, scroll</span></li>
+              <li><span class="k">shortcuts</span><span class="v">^A, ^C, ^X, ^V, ^S, arrows, Home/End</span></li>
+              <li><span class="k">runtime</span><span class="v">Observation, Mutex, NSFileWrapper</span></li>
             </ul>
           </div>
         </div>
@@ -160,7 +167,7 @@
 
         <ul class="notes">
           <li><span class="idx">01</span><span><strong>No kernel sandbox.</strong> Guest code shares the Linux user-space process.</span></li>
-          <li><span class="idx">02</span><span><strong>DMG limits.</strong> LZFSE, bzip2, ADC, LZMA, and APFS return unsupported errors.</span></li>
+          <li><span class="idx">02</span><span><strong>DMG limits.</strong> LZFSE, bzip2, ADC, and LZMA return unsupported errors; HFS+/HFSX and read-only APFS are supported.</span></li>
           <li><span class="idx">03</span><span><strong>Refused binaries.</strong> FairPlay (cryptid != 0), 32-bit, and big-endian Mach-O are rejected.</span></li>
           <li><span class="idx">04</span><span><strong>Allocator.</strong> unloved-cli uses jemalloc while a glibc heap bug is isolated.</span></li>
           <li><span class="idx">05</span><span><strong>Minor warnings.</strong> Unused Auto Layout selectors, bplist00 Info.plist, and 6 optional _objc_* symbols.</span></li>
@@ -175,7 +182,7 @@
         <div class="footer__brand">unloved</div>
         <div class="footer__links">
           <a href="https://github.com/dwip-the-dev/unloved" rel="noopener">runtime repo</a>
-          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3.0" rel="noopener">v0.3.0 release</a>
+          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.4.0" rel="noopener">v0.4.0 release</a>
           <a href="./compare.html">vs darling</a>
           <a href="./how-it-works.html">how it works</a>
           <a href="mailto:dwipbiswas@yahoo.com">dwipbiswas@yahoo.com</a>

@@ -26,7 +26,7 @@
         </nav>
       </div>
       <div class="topbar__right">
-        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3.0" rel="noopener">v0.3.0</a>
+        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.4.0" rel="noopener">v0.4.0</a>
         <a class="star-link" href="https://github.com/dwip-the-dev/unloved" rel="noopener">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5l1.95 4 4.4.65-3.18 3.1.75 4.38L8 11.55l-3.92 2.08.75-4.38-3.18-3.1 4.4-.65L8 1.5z"/></svg>
           <span data-github-stars>star on github</span>
@@ -51,14 +51,14 @@
         </div>
 
         <pre class="ascii-box" aria-label="Unloved execution pipeline diagram">+------------------------------------------------------------------------+
-|  input: LocalSend-1.19.1.dmg  |  Application.app  |  Mach-O binary     |
+|  input: App.dmg (HFS+/APFS)   |  Application.app  |  Mach-O binary     |
 +------------------------------------------------------------------------+
                                 |
                                 v
 +------------------+    +---------------+    +---------------------------+
 | unloved-dmg      | -> | unloved-macho | -> | unloved-loader            |
 | UDIF + zlib      |    | goblin parser |    | mmap + BSS + mprotect     |
-| HFS+/HFSX B-tree |    | safe, no exec |    | LC_MAIN / VA translation  |
+| HFS+/HFSX/APFS   |    | safe, no exec |    | LC_MAIN / VA translation  |
 +------------------+    +---------------+    +---------------------------+
                                                           |
                                                           v
@@ -83,24 +83,24 @@
     <section class="band band--alt">
       <div class="container">
         <div class="band__head">
-          <h2>Real boot trace</h2>
-          <p>Stdout from LocalSend.app on Linux x86_64 with Intel HD 510.</p>
+          <h2>Multi-stack boot trace</h2>
+          <p>Unmodified macOS apps across Flutter, SwiftUI, and AppKit on Linux x86_64 with Intel HD 510.</p>
         </div>
 
         <div class="session">
           <div class="session__head">
-            <span>unloved run LocalSend.app</span>
+            <span>unloved run &lt;app.dmg&gt;</span>
             <span>wayland / vulkan</span>
           </div>
-          <pre class="session__pre" data-type-session><span class="dim">$</span> ./target/release/unloved run LocalSend.app
-<span class="ok"> INFO</span> Host: linux x86_64 | Guest: macOS x86_64
-<span class="ok"> INFO</span> Loaded 26 image(s) (92373 rebased, 8073 bound, 375 init)
-<span class="ok"> INFO</span> Installed host bridge for FlutterRunLoop
-<span class="ok"> INFO</span> wgpu: Intel(R) HD Graphics 510 (SKL GT1) (Vulkan)
-<span class="ok"> INFO</span> Opened window 'LocalSend' (1000x700, wgpu)
-flutter: [INFO] [Server] Started (Port: 53317, HTTPS only)
-flutter: [INFO] [Discovery] Fresh Banana (192.168.1.186)
-<span class="ok"> INFO</span> File panel selected 1 path(s)
+          <pre class="session__pre" data-type-session><span class="dim">$</span> unloved run CotEditor_7.2.1.dmg notes.txt
+<span class="ok"> INFO</span> Opened Linux window 'notes.txt' (800x600, scale=1, wgpu)
+<span class="dim">$</span> unloved run Maccy.app
+<span class="ok"> INFO</span> Resolved 2,579/2,579 symbols (0 SwiftUI fallbacks)
+<span class="ok"> INFO</span> Opened Linux window 'Maccy' (450x800, wgpu)
+<span class="dim">$</span> unloved run Stats.dmg
+<span class="ok"> INFO</span> Loaded 10 frameworks + Linux hwmon/power_supply/net telemetry
+<span class="dim">$</span> unloved run LocalSend-1.19.1.dmg
+<span class="ok"> INFO</span> Opened Linux window 'LocalSend' (1000x700, wgpu)
 flutter: [INFO] [Send] Transfer finished successfully.</pre>
         </div>
       </div>
@@ -145,7 +145,7 @@ flutter: [INFO] [Send] Transfer finished successfully.</pre>
         <div class="footer__brand">unloved</div>
         <div class="footer__links">
           <a href="https://github.com/dwip-the-dev/unloved" rel="noopener">runtime repo</a>
-          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3.0" rel="noopener">v0.3.0 release</a>
+          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.4.0" rel="noopener">v0.4.0 release</a>
           <a href="./compatibility.html">compatibility</a>
           <a href="./compare.html">vs darling</a>
           <a href="mailto:dwipbiswas@yahoo.com">dwipbiswas@yahoo.com</a>

@@ -26,7 +26,7 @@
         </nav>
       </div>
       <div class="topbar__right">
-        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3.0" rel="noopener">v0.3.0</a>
+        <a class="meta-link" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.4.0" rel="noopener">v0.4.0</a>
         <a class="star-link" href="https://github.com/dwip-the-dev/unloved" rel="noopener">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5l1.95 4 4.4.65-3.18 3.1.75 4.38L8 11.55l-3.92 2.08.75-4.38-3.18-3.1 4.4-.65L8 1.5z"/></svg>
           <span data-github-stars>star on github</span>
@@ -43,23 +43,23 @@
           <p class="hero__lede">27 Rust crates running x86_64 Mach-O apps and .dmg images on Wayland.</p>
 
           <div class="hero__actions">
-            <a class="btn btn--primary" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3.0" rel="noopener">download v0.3.0</a>
+            <a class="btn btn--primary" href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.4.0" rel="noopener">download v0.4.0</a>
             <a class="btn btn--quiet" href="./compatibility.html">app compatibility</a>
           </div>
 
           <div class="well" data-well>
             <div class="well__tabs" role="tablist" aria-label="Quick start commands">
               <button class="well__tab" type="button" role="tab" id="tab-dmg" aria-controls="panel-dmg" aria-selected="true">run .dmg</button>
-              <button class="well__tab" type="button" role="tab" id="tab-app" aria-controls="panel-app" aria-selected="false" tabindex="-1">run .app</button>
+              <button class="well__tab" type="button" role="tab" id="tab-file" aria-controls="panel-file" aria-selected="false" tabindex="-1">open file</button>
               <button class="well__tab" type="button" role="tab" id="tab-build" aria-controls="panel-build" aria-selected="false" tabindex="-1">cargo build</button>
             </div>
             <div class="well__body" role="tabpanel" id="panel-dmg" aria-labelledby="tab-dmg">
-              <pre class="well__cmd"><span class="prompt">$ </span><code>unloved run LocalSend-1.19.1.dmg</code></pre>
-              <button class="copy-btn" type="button" data-copy-target="unloved run LocalSend-1.19.1.dmg" aria-label="Copy command"></button>
+              <pre class="well__cmd"><span class="prompt">$ </span><code>unloved run /path/to/App.dmg</code></pre>
+              <button class="copy-btn" type="button" data-copy-target="unloved run /path/to/App.dmg" aria-label="Copy command"></button>
             </div>
-            <div class="well__body" role="tabpanel" id="panel-app" aria-labelledby="tab-app" hidden>
-              <pre class="well__cmd"><span class="prompt">$ </span><code>unloved run /path/to/LocalSend.app</code></pre>
-              <button class="copy-btn" type="button" data-copy-target="unloved run /path/to/LocalSend.app" aria-label="Copy command"></button>
+            <div class="well__body" role="tabpanel" id="panel-file" aria-labelledby="tab-file" hidden>
+              <pre class="well__cmd"><span class="prompt">$ </span><code>unloved run CotEditor_7.2.1.dmg notes.txt</code></pre>
+              <button class="copy-btn" type="button" data-copy-target="unloved run CotEditor_7.2.1.dmg notes.txt" aria-label="Copy command"></button>
             </div>
             <div class="well__body" role="tabpanel" id="panel-build" aria-labelledby="tab-build" hidden>
               <pre class="well__cmd"><span class="prompt">$ </span><code>cargo build --release -p unloved-cli</code></pre>
@@ -110,8 +110,8 @@
     <section class="band" data-reveal>
       <div class="container">
         <div class="band__head">
-          <h2>Measured on real hardware.</h2>
-          <p>Every figure below comes straight from verified runs on Linux x86_64 with zero emulation farm.</p>
+          <h2>Built for real macOS apps.</h2>
+          <p>Verified across Flutter, SwiftUI, SwiftData, LevelDB, and native AppKit apps on Linux x86_64.</p>
         </div>
         <div class="figures">
           <div class="figure-cell">
@@ -119,22 +119,69 @@
             <span class="figure-note"># rust crates in workspace</span>
           </div>
           <div class="figure-cell">
-            <span class="figure">67 ms</span>
-            <span class="figure-note"># PC to phone HTTPS transfer</span>
+            <span class="figure">4</span>
+            <span class="figure-note"># real macOS GUI apps running</span>
           </div>
           <div class="figure-cell">
-            <span class="figure">18 ms</span>
-            <span class="figure-note"># phone to PC multi-file</span>
+            <span class="figure">3</span>
+            <span class="figure-note"># UI stacks: AppKit, SwiftUI, Flutter</span>
           </div>
           <div class="figure-cell">
-            <span class="figure">2,579</span>
-            <span class="figure-note"># Maccy symbols resolved (0 miss)</span>
+            <span class="figure">0</span>
+            <span class="figure-note"># Maccy SwiftUI fallbacks (2,579/2,579)</span>
           </div>
         </div>
       </div>
     </section>
 
     <section class="band band--alt" data-reveal>
+      <div class="container">
+        <div class="band__head">
+          <h2>Apps by tier.</h2>
+          <p>Every target is graded honestly by how much of the unmodified macOS app works today.</p>
+        </div>
+        <ul class="app-rows">
+          <li class="app-row">
+            <span class="tier-badge tier-badge--gold">gold</span>
+            <div class="app-row__main">
+              <strong>LocalSend 1.19.1</strong>
+              <span class="app-row__meta">.app &amp; .dmg, Flutter / Metal</span>
+            </div>
+            <span class="app-row__note">Light/Dark UI, kdialog picker, LAN discovery, 67 ms out / 18 ms in mTLS transfers.</span>
+          </li>
+          <li class="app-row">
+            <span class="tier-badge tier-badge--gold">gold</span>
+            <div class="app-row__main">
+              <strong>Maccy 2.8.0</strong>
+              <span class="app-row__meta">SwiftUI / SwiftData</span>
+            </div>
+            <span class="app-row__note">2,579/2,579 symbols, 0 SwiftUI fallbacks, Light/Dark, Preview, Prefs, fuzzy search, Wayland/X11.</span>
+          </li>
+          <li class="app-row">
+            <span class="tier-badge tier-badge--silver">silver</span>
+            <div class="app-row__main">
+              <strong>Stats 3.1.5</strong>
+              <span class="app-row__meta">AppKit / SwiftUI / LevelDB</span>
+            </div>
+            <span class="app-row__note">All 10 frameworks, Linux telemetry, Setup wizard, Dashboard, and CPU/RAM settings.</span>
+          </li>
+          <li class="app-row">
+            <span class="tier-badge tier-badge--silver">silver</span>
+            <div class="app-row__main">
+              <strong>CotEditor 7.2.1</strong>
+              <span class="app-row__meta">APFS DMG / AppKit / Swift</span>
+            </div>
+            <span class="app-row__note">Boots from .dmg, opens Untitled &amp; text files, line numbers, full keyboard/mouse/clipboard/save input.</span>
+          </li>
+        </ul>
+        <div class="action-strip__btns">
+          <a class="btn btn--primary" href="./apps.html">browse all apps</a>
+          <a class="btn btn--quiet" href="./compatibility.html">full matrix</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" data-reveal>
       <div class="container">
         <div class="band__head">
           <h2>What you get to delete.</h2>
@@ -151,8 +198,8 @@
             <li class="diff__row diff__row--del"><span class="diff__ln">2</span><span class="diff__sig">-</span><span class="diff__text">a fake XNU kernel module that sweats on every kernel bump</span></li>
             <li class="diff__row diff__row--del"><span class="diff__ln">3</span><span class="diff__sig">-</span><span class="diff__text">a 40 GB Darwin sysroot just to admire ls in a chroot</span></li>
             <li class="diff__row diff__row--add"><span class="diff__ln">4</span><span class="diff__sig">+</span><span class="diff__text">plain Linux user-space Rust binary, zero root, zero sysroot</span></li>
-            <li class="diff__row diff__row--add"><span class="diff__ln">5</span><span class="diff__sig">+</span><span class="diff__text">pure-Rust .dmg runner: unloved run LocalSend-1.19.1.dmg</span></li>
-            <li class="diff__row diff__row--add"><span class="diff__ln">6</span><span class="diff__sig">+</span><span class="diff__text">Flutter + Swift + Metal + SwiftUI talking to Wayland and kdialog</span></li>
+            <li class="diff__row diff__row--add"><span class="diff__ln">5</span><span class="diff__sig">+</span><span class="diff__text">pure-Rust .dmg runner: HFS+, HFSX, and read-only APFS</span></li>
+            <li class="diff__row diff__row--add"><span class="diff__ln">6</span><span class="diff__sig">+</span><span class="diff__text">AppKit + SwiftUI + Flutter + Metal on Wayland and kdialog</span></li>
           </ol>
         </div>
 
@@ -162,12 +209,12 @@
       </div>
     </section>
 
-    <section class="band" data-reveal>
+    <section class="band band--alt" data-reveal>
       <div class="container">
         <div class="split">
           <div>
             <h2>Runs smooth on low-end PCs.</h2>
-            <p style="margin-top: var(--space-md);">No 32 GB Mac mini, no nested VM chewing half your RAM, no hardware passthrough gymnastics. LocalSend renders Light and Dark Mode, scrolling, dialogs, and HTTPS transfers cleanly on entry-level integrated graphics.</p>
+            <p style="margin-top: var(--space-md);">No 32 GB Mac mini, no nested VM chewing half your RAM, no hardware passthrough gymnastics. LocalSend, Maccy, Stats, and CotEditor render cleanly on entry-level integrated graphics — Light and Dark Mode, telemetry, file editing, dialogs, and HTTPS transfers.</p>
             <ul class="spec-list" style="margin-top: var(--space-xl);">
               <li><span class="k">tested GPU</span><span class="v">Intel(R) HD Graphics 510 (SKL GT1)</span></li>
               <li><span class="k">backend</span><span class="v">Vulkan via wgpu (softbuffer fallback)</span></li>
@@ -200,10 +247,10 @@
       </div>
     </section>
 
-    <section class="band band--alt" data-reveal>
+    <section class="band" data-reveal>
       <div class="container action-strip">
         <div>
-          <h2>Try v0.3.0 or star the repo.</h2>
+          <h2>Try v0.4.0 or star the repo.</h2>
           <p style="margin-top: var(--space-md);">Built in the open, dual-licensed MIT OR Apache-2.0, documented honestly down to the last warning. Questions, weird crashes, or app targets: write directly to <a href="mailto:dwipbiswas@yahoo.com">dwipbiswas@yahoo.com</a>.</p>
           <div class="action-strip__btns">
             <a class="btn btn--primary" href="https://github.com/dwip-the-dev/unloved" rel="noopener">star on github</a>
@@ -212,12 +259,14 @@
         </div>
         <div class="session">
           <div class="session__head">
-            <span>verified targets (v0.3.0)</span>
+            <span>verified targets (v0.4.0)</span>
             <span>x86_64</span>
           </div>
           <pre class="session__pre"><span class="ok">ok</span>  LocalSend.app          Flutter + Metal + mTLS
 <span class="ok">ok</span>  LocalSend-1.19.1.dmg   pure-Rust UDIF + HFS+
 <span class="ok">ok</span>  Maccy 2.8.0            Gold, 0 fallbacks, Dark
+<span class="ok">ok</span>  Stats 3.1.5            Silver, 10 frameworks
+<span class="ok">ok</span>  CotEditor 7.2.1        Silver, APFS + editor input
 <span class="ok">ok</span>  hello_macos            LC_MAIN + libSystem
 <span class="ok">ok</span>  ObjC / Foundation      msgSend + ARC + CF/NS
 <span class="dim">ro</span>  ARM64 slices           inspection only</pre>
@@ -232,7 +281,7 @@
         <div class="footer__brand">unloved</div>
         <div class="footer__links">
           <a href="https://github.com/dwip-the-dev/unloved" rel="noopener">runtime repo</a>
-          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.3.0" rel="noopener">v0.3.0 release</a>
+          <a href="https://github.com/dwip-the-dev/unloved/releases/tag/v0.4.0" rel="noopener">v0.4.0 release</a>
           <a href="./apps.html">apps</a>
           <a href="./compatibility.html">compat</a>
           <a href="./compare.html">vs darling</a>
